@@ -8,6 +8,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 - **维度单号推荐**（`/kl8/dimensions`）：维度步长统计表，服务端分页/排序/筛选
 - **维度双号推荐**（`/kl8/dimensions-step2`）：双号推荐表
 - **AI 问答**（`/chat`）：AI 智能体问答，自动查询数据库做概率分析并给出推荐；DeepSeek 风格多会话界面，回答以 Markdown + ECharts 图表渲染
+- **好维度推荐**（`/kl8/good-dimensions`）：直接读取 `kl8_good_dimension_daily`，默认展示最新日期的全部维度（无推荐号的维度显示 `-`），默认按推荐号倒序；可切换日期查看日快照保留期内的历史数据
 
 ### AI 问答配置
 

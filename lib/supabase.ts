@@ -1,4 +1,5 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
+import { applyGoodDimensionQuery } from "@/lib/good-dimension-query";
 import {
   type FilterState,
   type SortDirection,
@@ -263,6 +264,54 @@ export async function getDimensionSteps(
     rows: (data as Kl8DimensionStep[]) ?? [],
     total: count ?? 0,
   };
+}
+
+/** 好维度日表中的推荐行；source_issue 记录推荐来源期号。 */
+export type Kl8GoodDimensionRecommendation = Kl8DimensionStep & {
+  source_issue: number | null;
+};
+
+/**
+ * 查询好维度日表中的全部维度记录。
+ * 筛选、排序和分页均在 Supabase 完成，无推荐号的维度 tuijian_num 为 null。
+ */
+export async function getGoodDimensionRecommendations(
+  params: DimensionQueryParams
+): Promise<{ rows: Kl8GoodDimensionRecommendation[]; total: number }> {
+  const query = getSupabaseClient()
+    .from("kl8_good_dimension_daily")
+    .select("*", { count: "exact" });
+
+  const { data, error, count } = await applyGoodDimensionQuery(query, params);
+
+  if (error) {
+    console.error("Error fetching kl8_good_dimension_daily:", error);
+    throw new Error(error.message);
+  }
+
+  return {
+    rows: (data as Kl8GoodDimensionRecommendation[]) ?? [],
+    total: count ?? 0,
+  };
+}
+
+/**
+ * 查询好维度日表的最新开奖日期；无数据时返回 null。
+ */
+export async function getGoodDimensionMaxCreatedate(): Promise<string | null> {
+  const { data, error } = await getSupabaseClient()
+    .from("kl8_good_dimension_daily")
+    .select("createdate")
+    .order("createdate", { ascending: false })
+    .limit(1);
+
+  if (error) {
+    console.error("Error fetching max good-dimension createdate:", error);
+    throw new Error(error.message);
+  }
+
+  const value = data?.[0]?.createdate;
+  return value ? String(value).slice(0, 10) : null;
 }
 
 /**

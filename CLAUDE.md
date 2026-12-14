@@ -34,6 +34,7 @@ Copy `.env.local.example` to `.env.local`. `lib/supabase.ts` resolves them with 
 - `kl8_bingo_all` — raw draw history, `bingo_num` is a comma-separated string of 20 numbers
 - `kl8_dimension_step` — single-number recommendations (`tuijian_num` scalar)
 - `kl8_dimension_step2` — double-number recommendations; `tuijian_num` is an **integer array** filtered with `.contains()`, which is why `/api/dimensions-step2` accepts an extra `tuijian_num2_value` param outside the standard filter scheme
+- `kl8_good_dimension_daily` — good-dimension daily snapshots; `/kl8/good-dimensions` shows all dimensions on the latest `createdate` by default (rows with null `tuijian_num` show `-`), ordered by `tuijian_num DESC, dimension ASC, createdate DESC`. It reuses the single-number page's URL filter/sort/pagination contract and `DimensionExplorer`; no view or cross-table join is needed
 
 **Navigation** is data-driven: add pages to the `navigation` array in `lib/navigation.ts` and they appear in the `Sidebar`. Each lottery game gets its own category; routes are grouped under `app/<game>/`.
 
